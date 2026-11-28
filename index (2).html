@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2a6b">
+<title>Sistem Outing KMKN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--tx:#111a33;--mu:#5d6a8a;--ln:#dfe4f1;--navy:#0f2a6b;--blue:#1e4bb8;--red:#c8282d;--gold:#f2b705;--ok:#13a05a;--okb:#dff5e9;--wn:#9a6a00;--wnb:#fff1c7;--er:#c8282d;--erb:#fde4e4}
+:root[data-t=dark]{--bg:#0a1020;--card:#121b33;--tx:#e8edfb;--mu:#93a0c4;--ln:#212d4e;--blue:#7ea2ff;--okb:#12382a;--wnb:#3c3009;--erb:#3d1519;--ok:#4ade9a;--wn:#f5c542;--er:#ff7b80}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;padding-top:env(safe-area-inset-top)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:linear-gradient(120deg,var(--navy),#1a3f9c);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 16px;position:sticky;top:0;z-index:5}
+header .lg{width:38px;height:38px;border-radius:10px;background:var(--red);display:grid;place-items:center;font-weight:800;border:2px solid var(--gold)}
+header b{display:block;font-size:15px}header small{opacity:.75;font-size:11px}
+header .sp{flex:1}
+.hb{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600}
+main{max-width:760px;margin:0 auto;padding:16px 16px 96px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:12px}
+h2{font-size:20px;margin:4px 0 12px}h3{font-size:15px;margin:0 0 8px}
+.mu{color:var(--mu);font-size:13px}
+.row{display:flex;gap:10px;align-items:center}.sp{flex:1}
+.badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--gold);color:#3b2b00}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.ok{background:var(--okb);color:var(--ok)}.wn{background:var(--wnb);color:var(--wn)}.er{background:var(--erb);color:var(--er)}
+.hero{background:linear-gradient(135deg,var(--red),#8f1a33);color:#fff;border:0;width:100%;text-align:left;display:flex;gap:14px;align-items:center;padding:20px}
+.hero b{font-size:18px;display:block}.hero span{font-size:13px;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px 6px;text-align:center;font-size:13px;font-weight:600}
+.tile i{display:block;font-style:normal;font-size:24px;margin-bottom:6px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;background:none;border:0;padding:10px 0;font-size:11px;font-weight:600;color:var(--mu)}
+nav button i{display:block;font-style:normal;font-size:20px}nav button.on{color:var(--blue)}
+.qrbox{background:#fff;border-radius:16px;padding:16px;width:max-content;margin:0 auto}
+.bar{height:6px;border-radius:9px;background:var(--ln);overflow:hidden;margin:12px auto 4px;max-width:232px}.bar div{height:100%;background:var(--blue);transition:width 1s linear}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px}.kv:last-child{border:0}.kv span:first-child{color:var(--mu)}.kv b{text-align:right}
+label{display:block;font-size:12px;font-weight:600;color:var(--mu);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg)}
+input[disabled]{opacity:.6}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700}
+:root[data-t=dark] .btn{color:#0a1020}
+.btn.g{background:none;border:1px solid var(--ln);color:var(--tx)}
+.login{max-width:380px;margin:8vh auto 0;text-align:center}
+.login .lg{width:64px;height:64px;border-radius:18px;background:var(--red);border:3px solid var(--gold);display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;margin:0 auto 12px}
+.tabs{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto}.tabs button{border:1px solid var(--ln);background:var(--card);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap}.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:12px}.stats .card{margin:0}.stats b{font-size:28px;display:block}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--ln);white-space:nowrap}th{color:var(--mu);font-size:11px}
+tr.late td{background:var(--erb)}
+.res{border-radius:14px;padding:18px;text-align:center;margin:12px 0}.res b{font-size:20px;display:block}
+#rd{width:100%;max-width:320px;margin:0 auto;border-radius:14px;overflow:hidden;background:#000;min-height:0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal div{padding:9px 0;border-radius:9px;font-size:13px;position:relative}.cal .h{color:var(--mu);font-size:11px;font-weight:700}
+.cal .d{background:var(--bg);border:1px solid transparent}.cal .t{border-color:var(--blue);font-weight:800}.cal .ev{background:var(--wnb);color:var(--wn);font-weight:700}
+.ev-i{border-left:4px solid var(--gold);padding:8px 12px;background:var(--bg);border-radius:8px;margin-bottom:8px;font-size:14px}.ev-i small{display:block;color:var(--mu)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;z-index:9}
+@media (min-width:720px){
+main{max-width:960px;padding:24px 28px 96px}
+h2{font-size:24px}
+.grid{grid-template-columns:repeat(5,1fr)}
+.cal{gap:6px}.cal div{padding:13px 0;font-size:14px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.login{margin-top:12vh}
+th,td{padding:10px 12px}
+}
+@media (min-width:1024px){
+header{padding:12px 32px}
+main{max-width:1180px;padding:32px 40px}
+#app:has(nav){padding-left:220px}
+#app:has(nav) main{max-width:900px}
+nav{top:62px;bottom:0;right:auto;width:220px;flex-direction:column;justify-content:flex-start;border-top:0;border-right:1px solid var(--ln);padding:16px 10px;gap:4px}
+nav button{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 16px;border-radius:12px;font-size:14px}
+nav button i{display:inline;font-size:18px}
+nav button.on{background:var(--bg)}
+.toast{bottom:32px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== Data (demo: disimpan dalam pelayar. Gantikan dengan pangkalan data sebenar untuk produksi) ===== */
+const KEY='kmkn-outing-v1', PW_DEMO='kmkn1234';
+const SEED={
+ students:[
+  {id:'KN261406029',name:'DELISHA AISY BINTI MALEK FAISAL',cls:'B01',prog:'Asasi (FIB)',g:'P'},
+  {id:'KN261430017',name:'NURUL AIN SOFIA BINTI KHAIRUL MAZDI',cls:'B02',prog:'Asasi (FIB)',g:'P'},
+  {id:'KN261230017',name:'NURMIZA RAFIQAH BINTI MASURI RIDUAN',cls:'E01',prog:'Asasi (FET)',g:'P'},
+  {id:'KN261410101',name:'AHMAD HAZIQ BIN ROSLI',cls:'B01',prog:'Asasi (FIB)',g:'L'},
+  {id:'KN261230202',name:'MUHAMMAD DANISH BIN AZMAN',cls:'E01',prog:'Asasi (FET)',g:'L'},
+  {id:'KN261520303',name:'IRFAN HAKIMI BIN SALLEH',cls:'M01',prog:'MKPM',g:'L'}],
+ users:{pengawal:{pw:'pengawal123',role:'guard',name:'Pengawal Keselamatan'},mpp:{pw:'mpp123',role:'mpp',name:'MPP KMKN'}},
+ logs:[],
+ ann:[{t:'Selamat datang ke Sistem Outing KMKN',b:'Ini ialah percubaan. Tunjukkan QR kepada pengawal semasa keluar dan pulang.',to:'Semua',d:'2026-11-28'}],
+ prof:{}};
+// Takwim (contoh daripada dokumen; ubah di sini)
+const EVENTS=[
+ {s:'2026-09-20',e:'2026-11-26',t:'Kuliah Semester 1',p:'Asasi'},
+ {s:'2026-11-29',e:'2026-12-03',t:'Minggu Ulangkaji',p:'Asasi'},
+ {s:'2026-12-25',e:'2026-12-25',t:'Cuti umum: Hari Krismas',p:'Semua'}];
+let DB; try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!DB)DB=JSON.parse(JSON.stringify(SEED));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+
+/* ===== Peraturan outing ===== */
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const tm=d=>{const h=d.getHours();return (h%12||12)+':'+pad(d.getMinutes())+(h>=12?' PTG':' PG')};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function win(d){const w=d.getDay();return w<=3?[16.5,19]:w==4?[14,19]:[8,19]}
+const hh=h=>{const H=Math.floor(h),M=Math.round((h-H)*60);return (H%12||12)+':'+pad(M)+(H>=12?' ptg':' pg')};
+function turn(d){const n=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,10,28))/864e5);return n%2===0?'P':'L'}
+const gname=g=>g=='P'?'Perempuan':'Lelaki';
+const hrs=d=>d.getHours()+d.getMinutes()/60;
+
+/* ===== QR berputar setiap 30 saat ===== */
+const hash=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36)};
+const slot=()=>Math.floor(Date.now()/30000);
+const mkQR=id=>'KMKN|'+id+'|'+slot()+'|'+hash(id+slot()+'kmkn-rahsia');
+function readQR(t){const p=String(t).split('|');if(p[0]!=='KMKN'||p.length<4)return null;
+ const s=+p[2];if(Math.abs(s-slot())>1||hash(p[1]+s+'kmkn-rahsia')!==p[3])return 'expired';return p[1]}
+
+/* ===== Imbasan ===== */
+function process(raw,manual,ignoreTime){
+ let id=raw.trim().toUpperCase();
+ if(!manual){const r=readQR(raw);if(r==='expired'||!r)return{c:'er',t:'QR TIDAK SAH',m:'Kod luput atau bukan kod KMKN. Minta pelajar buka semula.'};id=r}
+ const s=DB.students.find(x=>x.id===id);
+ if(!s)return{c:'er',t:'PELAJAR TIDAK DIJUMPAI',m:esc(id)};
+ const now=new Date(),open=DB.logs.find(l=>l.id===id&&!l.in);
+ if(open){open.in=now.toISOString();const late=Math.max(0,Math.round((hrs(now)-19)*60)+ (ymd(now)!==open.date?9999:0));
+  open.late=late>0&&ymd(now)===open.date?late:0;save();
+  return open.late?{c:'wn',t:'LEWAT '+open.late+' MINIT',m:'Pulang direkod pada '+tm(now),s}:{c:'ok',t:'PULANG DIREKOD',m:tm(now)+' · tepat masa',s}}
+ const [a,b]=win(now),h=hrs(now),tg=turn(now);
+ if(!ignoreTime){
+  if(s.g!==tg)return{c:'er',t:'TIDAK DIBENARKAN',m:'Hari ini giliran '+gname(tg),s};
+  if(h<a||h>=b)return{c:'er',t:'TIDAK DIBENARKAN',m:'Di luar waktu outing ('+hh(a)+' – '+hh(b)+')',s}}
+ DB.logs.push({id,name:s.name,cls:s.cls,prog:s.prog,g:s.g,date:ymd(now),out:now.toISOString(),in:null,late:0});save();
+ return{c:'ok',t:'KELUAR DIREKOD',m:tm(now),s}}
+
+/* ===== UI ===== */
+const S={u:null,v:'home',tab:'dash',mo:new Date(),cam:null};
+const $=q=>document.querySelector(q);
+const toast=m=>{const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)};
+function theme(){const r=document.documentElement;r.dataset.t=r.dataset.t=='dark'?'light':'dark';try{localStorage.setItem('kmkn-t',r.dataset.t)}catch(e){}}
+document.documentElement.dataset.t=(()=>{try{return localStorage.getItem('kmkn-t')}catch(e){}})()||'dark';
+const wait=()=>{stopCam()};
+function go(v){S.v=v;stopCam();render()}
+function logout(){S.u=null;S.v='home';stopCam();render()}
+function shell(inner,nav){return `<header><div class="lg">KN</div><div><b>Sistem Outing KMKN</b><small>${S.u.role=='mpp'?'Majlis Perwakilan Pelajar':'Kolej MARA Kuala Nerang'}</small></div><span class="sp"></span><button class="hb" onclick="theme();render()" aria-label="Tukar mod">◐</button><button class="hb" onclick="logout()">Log keluar</button></header><main>${inner}</main>${nav||''}`}
+function navbar(items){return '<nav>'+items.map(([v,i,t])=>`<button class="${S.v==v?'on':''}" onclick="go('${v}')"><i>${i}</i>${t}</button>`).join('')+'</nav>'}
+
+function render(){
+ const A=$('#app');
+ if(!S.u){A.innerHTML=`<main class="login"><div class="lg">KN</div><h2>Sistem Outing KMKN</h2><p class="mu">Outing, kalendar &amp; maklumat kolej</p><form class="card" style="text-align:left" onsubmit="return doLogin(event)"><label for="u">No. kolej / nama pengguna</label><input id="u" autocomplete="username" placeholder="KN261406029" required><label for="p">Kata laluan</label><input id="p" type="password" autocomplete="current-password" required><p id="er" class="mu" style="color:var(--er)"></p><button class="btn" style="width:100%">Log masuk</button></form><p class="mu">Akaun percubaan: pelajar <b>KN261406029</b> / <b>${PW_DEMO}</b><br>pengawal / pengawal123 · mpp / mpp123</p><button class="hb" style="background:var(--navy)" onclick="theme()">◐ Cerah / gelap</button></main>`;return}
+ const r=S.u.role;
+ if(r=='student')A.innerHTML=shell(studentView(),navbar([['home','🏠','Utama'],['qr','▦','QR Outing'],['cal','📅','Kalendar'],['prof','👤','Profil']]));
+ else if(r=='guard')A.innerHTML=shell(guardView());
+ else A.innerHTML=shell(mppView());
+ after()}
+function doLogin(e){e.preventDefault();const u=$('#u').value.trim(),p=$('#p').value;
+ const st=DB.students.find(x=>x.id==u.toUpperCase());
+ if(st&&p===PW_DEMO)S.u={role:'student',id:st.id};
+ else if(DB.users[u.toLowerCase()]&&DB.users[u.toLowerCase()].pw===p){const x=DB.users[u.toLowerCase()];S.u={role:x.role,name:x.name}}
+ else{$('#er').textContent='No. kolej atau kata laluan salah.';return false}
+ S.v='home';S.tab='dash';render();return false}
+
+/* --- Pelajar --- */
+const me=()=>DB.students.find(x=>x.id==S.u.id);
+function studentView(){const s=me(),now=new Date(),tg=turn(now),[a,b]=win(now),v=S.v;
+ if(v=='home')return `<div class="card"><div class="row"><div><b>${esc(s.name)}</b><div class="mu">${s.id} · ${s.cls}</div></div><span class="sp"></span><span class="badge">${s.prog.startsWith('MKPM')?'MKPM':'ASASI'}</span></div></div>
+ <div class="card" style="border-left:4px solid var(--${s.g==tg?'ok':'er'})">Hari ini: outing <b>${gname(tg)}</b> · ${hh(a)}–${hh(b)}<br><span class="pill ${s.g==tg?'ok':'er'}">${s.g==tg?'Giliran anda':'Bukan giliran anda'}</span></div>
+ <button class="card hero" onclick="go('qr')"><span style="font-size:30px">▦</span><span><b>QR Outing</b><span>Tunjukkan kepada pengawal semasa keluar dan pulang</span></span></button>
+ <div class="grid"><button class="tile" onclick="go('hist')"><i>🚶</i>Outing</button><button class="tile" onclick="go('cal')"><i>📅</i>Kalendar</button><button class="tile" onclick="go('prof')"><i>👤</i>Maklumat Peribadi</button><button class="tile" onclick="go('ann')"><i>📢</i>Pengumuman</button><button class="tile" onclick="go('link')"><i>🔗</i>Pautan</button></div>`;
+ if(v=='qr'){const o=DB.logs.find(l=>l.id==s.id&&!l.in);return `<h2>QR Outing</h2><div class="card" style="text-align:center"><div class="qrbox"><div id="qr"></div></div><div class="bar"><div id="bar" style="width:100%"></div></div><div class="mu" id="cd"></div></div><div class="card"><div class="kv"><span>Nama</span><b>${esc(s.name)}</b></div><div class="kv"><span>No. kolej</span><b>${s.id}</b></div><div class="kv"><span>Kelas</span><b>${s.cls} · ${esc(s.prog)}</b></div><div class="kv"><span>Hari ini</span><b>${gname(tg)} · ${hh(a)}–${hh(b)}</b></div><div class="kv"><span>Status</span><b><span class="pill ${o?'wn':'ok'}">${o?'Di luar kolej':'Di kolej'}</span></b></div></div><p class="mu">Kod bertukar setiap 30 saat, jadi tangkapan skrin tidak boleh dikongsi.</p>`}
+ if(v=='hist'){const L=DB.logs.filter(l=>l.id==s.id).reverse();return `<h2>Sejarah outing</h2><div class="card tw">${L.length?`<table><tr><th>TARIKH</th><th>KELUAR</th><th>PULANG</th><th>STATUS</th></tr>${L.map(l=>`<tr><td>${l.date}</td><td>${tm(new Date(l.out))}</td><td>${l.in?tm(new Date(l.in)):'-'}</td><td>${!l.in?'<span class="pill wn">Di luar</span>':l.late?`<span class="pill er">Lewat ${l.late} min</span>`:'<span class="pill ok">Tepat masa</span>'}</td></tr>`).join('')}</table>`:'<p class="mu">Belum ada rekod outing. Tunjukkan QR kepada pengawal untuk bermula.</p>'}</div>`}
+ if(v=='cal')return calView();
+ if(v=='ann')return annView(s);
+ if(v=='link')return `<h2>Pautan</h2><div class="card"><a href="https://www.mara.gov.my" target="_blank" rel="noopener">Laman rasmi MARA</a><p class="mu">Pautan kumpulan Telegram / WhatsApp dan laman KMKN akan disediakan kemudian.</p></div>`;
+ if(v=='prof'){const p=DB.prof[s.id]||{};return `<h2>Maklumat Peribadi</h2><form class="card" onsubmit="return saveProf(event)"><label>Nama</label><input disabled value="${esc(s.name)}"><label>No. kolej</label><input disabled value="${s.id}"><label>Kelas</label><input disabled value="${s.cls}"><p class="mu">Ruangan terkunci hanya diubah oleh MPP.</p>
+ <label for="f1">No. telefon</label><input id="f1" type="tel" value="${esc(p.tel)}"><label for="f2">E-mel</label><input id="f2" type="email" value="${esc(p.em)}"><label for="f3">Alamat</label><textarea id="f3" rows="2">${esc(p.al)}</textarea><label for="f4">Nama penjaga</label><input id="f4" value="${esc(p.pj)}"><label for="f5">No. telefon penjaga</label><input id="f5" type="tel" value="${esc(p.pt)}"><br><button class="btn">Simpan maklumat</button></form>`}}
+function saveProf(e){e.preventDefault();DB.prof[S.u.id]={tel:$('#f1').value,em:$('#f2').value,al:$('#f3').value,pj:$('#f4').value,pt:$('#f5').value,at:new Date().toISOString()};save();toast('Maklumat disimpan');return false}
+function annView(s){const L=DB.ann.filter(a=>!s||a.to=='Semua'||(a.to=='Asasi'&&s.prog.startsWith('Asasi'))||(a.to=='MKPM'&&s.prog=='MKPM')||(a.to=='Lelaki'&&s.g=='L')||(a.to=='Perempuan'&&s.g=='P'));
+ return `<h2>Pengumuman</h2>`+(L.length?L.map(a=>`<div class="card"><h3>${esc(a.t)}</h3><p style="margin:0 0 8px">${esc(a.b)}</p><span class="mu">${a.d} · ${a.to}</span></div>`).join(''):'<p class="mu">Tiada pengumuman.</p>')}
+function calView(){const m=S.mo,y=m.getFullYear(),mo=m.getMonth(),first=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate(),today=ymd(new Date());
+ const mn=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+ const ev=d=>EVENTS.filter(e=>e.s<=d&&d<=e.e);let c='';
+ for(let i=0;i<first;i++)c+='<div></div>';
+ for(let d=1;d<=n;d++){const k=y+'-'+pad(mo+1)+'-'+pad(d),e=ev(k).some(x=>!x.t.startsWith('Kuliah'));c+=`<div class="d ${k==today?'t':''} ${e?'ev':''}">${d}</div>`}
+ const list=EVENTS.filter(e=>e.s<=ymd(new Date(y,mo,n))&&e.e>=ymd(new Date(y,mo,1)));
+ return `<h2>Kalendar</h2><div class="card"><div class="row"><button class="btn g" onclick="mv(-1)" aria-label="Bulan lepas">‹</button><b class="sp" style="text-align:center">${mn[mo]} ${y}</b><button class="btn g" onclick="mv(1)" aria-label="Bulan depan">›</button></div><br><div class="cal">${'AISRKJS'.split('').map(x=>`<div class="h">${x}</div>`).join('')}${c}</div></div><h3>Bulan ini</h3>${list.length?list.map(e=>`<div class="ev-i"><b>${esc(e.t)}</b><small>${e.s} hingga ${e.e} · ${e.p}</small></div>`).join(''):'<p class="mu">Tiada aktiviti bulan ini.</p>'}`}
+function mv(n){S.mo=new Date(S.mo.getFullYear(),S.mo.getMonth()+n,1);render()}
+
+/* --- Pengawal --- */
+function guardView(){const out=DB.logs.filter(l=>!l.in).length,late=DB.logs.filter(l=>l.in&&l.late&&l.date==ymd(new Date())).length,now=new Date(),[a,b]=win(now);
+ return `<h2>Imbas pelajar</h2><div class="card"><p class="mu" style="margin-top:0">Hari ini: <b>${gname(turn(now))}</b> · ${hh(a)}–${hh(b)}</p><div id="rd"></div><div class="row" style="margin-top:12px"><button class="btn" id="cb" onclick="startCam()">Buka kamera</button><label class="row" style="margin:0"><input type="checkbox" id="ig" style="width:auto"> Abaikan waktu (ujian)</label></div>
+ <form class="row" style="margin-top:12px" onsubmit="return manual(event)"><input id="mn" placeholder="Tiada kamera? Masukkan no. kolej (KN26…)" aria-label="No. kolej"><button class="btn">Hantar</button></form><div id="res"></div></div>
+ <div class="stats"><div class="card"><b>${out}</b><span class="mu">Sedang keluar</span></div><div class="card"><b style="color:var(--er)">${late}</b><span class="mu">Pulang lewat hari ini</span></div></div>`}
+function show(r){const e=$('#res');if(!e)return;e.innerHTML=`<div class="res ${r.c}"><b>${r.c=='er'?'✕ ':r.c=='ok'?'✓ ':'⚠ '}${r.t}</b><div>${r.m}</div></div>`+(r.s?`<div class="kv"><span>Nama</span><b>${esc(r.s.name)}</b></div><div class="kv"><span>No. kolej</span><b>${r.s.id}</b></div><div class="kv"><span>Kelas</span><b>${r.s.cls} · ${gname(r.s.g)}</b></div>`:'')}
+function manual(e){e.preventDefault();const v=$('#mn').value;if(v){show(process(v,true,$('#ig').checked));$('#mn').value=''}return false}
+let lastScan=0;
+function startCam(){if(!window.Html5Qrcode){toast('Pustaka kamera tidak dimuatkan');return}
+ S.cam=new Html5Qrcode('rd');S.cam.start({facingMode:'environment'},{fps:10,qrbox:220},t=>{if(Date.now()-lastScan<3000)return;lastScan=Date.now();show(process(t,false,$('#ig').checked))},()=>{}).then(()=>{$('#cb').textContent='Kamera aktif'}).catch(()=>toast('Kamera tidak dapat dibuka. Guna no. kolej.'))}
+function stopCam(){if(S.cam){try{S.cam.stop().catch(()=>{})}catch(e){}S.cam=null}}
+
+/* --- MPP --- */
+function mppView(){const t=S.tab,tabs=[['dash','Papan Pemuka'],['rec','Rekod'],['pel','Pelajar'],['ann','Pengumuman'],['cal','Kalendar']];
+ let h=`<div class="tabs">${tabs.map(([k,n])=>`<button class="${t==k?'on':''}" onclick="S.tab='${k}';render()">${n}</button>`).join('')}</div>`,now=new Date(),today=ymd(now);
+ const row=l=>`<tr class="${l.late?'late':''}"><td>${l.date}</td><td>${esc(l.name)}</td><td>${l.id}</td><td>${l.cls}</td><td>${l.g=='L'?'L':'P'}</td><td>${tm(new Date(l.out))}</td><td>${l.in?tm(new Date(l.in)):'-'}</td><td>${l.late?l.late+' min':''}</td></tr>`;
+ const th='<tr><th>TARIKH</th><th>NAMA</th><th>NO. KOLEJ</th><th>KELAS</th><th>L/P</th><th>KELUAR</th><th>PULANG</th><th>LEWAT</th></tr>';
+ if(t=='dash'){const out=DB.logs.filter(l=>!l.in),td=DB.logs.filter(l=>l.date==today),late=td.filter(l=>l.late),overdue=out.filter(()=>hrs(now)>=19);
+  h+=`<p class="mu">Hari ini: outing <b>${gname(turn(now))}</b> · ${hh(win(now)[0])}–${hh(win(now)[1])}</p><div class="stats"><div class="card"><b>${out.length}</b><span class="mu">Sedang keluar</span></div><div class="card"><b style="color:var(--er)">${overdue.length}</b><span class="mu">Belum pulang (lewat masa)</span></div><div class="card"><b>${td.length}</b><span class="mu">Outing hari ini</span></div><div class="card"><b>${late.length}</b><span class="mu">Pulang lewat hari ini</span></div><div class="card"><b>${DB.students.length}</b><span class="mu">Pelajar dalam percubaan</span></div></div><h3>Pelajar sedang keluar</h3><div class="card tw">${out.length?`<table>${th}${out.map(row).join('')}</table>`:'<p class="mu">Tiada pelajar di luar kolej.</p>'}</div><p class="mu">Dikemas kini setiap 15 saat.</p>`}
+ if(t=='rec')h+=`<div class="row"><h2 class="sp">Semua rekod</h2><button class="btn" onclick="exportCSV()">Eksport Excel (CSV)</button></div><div class="card tw">${DB.logs.length?`<table>${th}${DB.logs.slice().reverse().map(row).join('')}</table>`:'<p class="mu">Belum ada rekod.</p>'}</div>`;
+ if(t=='pel')h+=`<h2>Pelajar</h2><div class="card tw"><table><tr><th>NO. KOLEJ</th><th>NAMA</th><th>KELAS</th><th>PROGRAM</th><th>L/P</th><th>TELEFON</th><th>PENJAGA</th></tr>${DB.students.map(s=>{const p=DB.prof[s.id]||{};return `<tr><td>${s.id}</td><td>${esc(s.name)}</td><td>${s.cls}</td><td>${esc(s.prog)}</td><td>${s.g}</td><td>${esc(p.tel)}</td><td>${esc(p.pj)} ${esc(p.pt)}</td></tr>`}).join('')}</table></div>`;
+ if(t=='ann')h+=`<h2>Hantar pengumuman</h2><form class="card" onsubmit="return postAnn(event)"><label for="a1">Tajuk</label><input id="a1" required><label for="a2">Mesej</label><textarea id="a2" rows="3" required></textarea><label for="a3">Sasaran</label><select id="a3"><option>Semua</option><option>Asasi</option><option>MKPM</option><option>Lelaki</option><option>Perempuan</option></select><br><button class="btn">Hantar</button></form>`+annView(null);
+ if(t=='cal')h+=calView();
+ return h}
+function postAnn(e){e.preventDefault();DB.ann.unshift({t:$('#a1').value,b:$('#a2').value,to:$('#a3').value,d:ymd(new Date())});save();toast('Pengumuman dihantar');render();return false}
+function exportCSV(){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',rows=[['Tarikh','Nama','No. kolej','Kelas','Program','L/P','Keluar','Pulang','Minit lewat']].concat(DB.logs.map(l=>[l.date,l.name,l.id,l.cls,l.prog,l.g,l.out,l.in||'',l.late]));
+ const b=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='rekod-outing-'+ymd(new Date())+'.csv';a.click()}
+
+/* --- Kemas kini berkala --- */
+function after(){if(S.u&&S.u.role=='student'&&S.v=='qr')drawQR()}
+let lastSlot=0;
+function drawQR(){const e=$('#qr');if(!e)return;e.innerHTML='';new QRCode(e,{text:mkQR(S.u.id),width:200,height:200,correctLevel:QRCode.CorrectLevel.M});lastSlot=slot()}
+setInterval(()=>{
+ if(!S.u)return;
+ if(S.u.role=='student'&&S.v=='qr'){const left=30-Math.floor(Date.now()/1000)%30;if(lastSlot!==slot())drawQR();const b=$('#bar'),c=$('#cd');if(b)b.style.width=(left/30*100)+'%';if(c)c.textContent='Kod baharu dalam '+left+' saat'}
+ if(S.u.role=='mpp'&&S.tab=='dash'&&Date.now()%15000<1000){const f=document.activeElement;if(!f||f==document.body)render()}
+},1000);
+render();
+</script>
+</body>
+</html>
